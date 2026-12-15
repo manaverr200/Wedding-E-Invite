@@ -1,0 +1,93 @@
+{
+  "bride": {
+    "firstName": "Dhriti",
+    "surname": "Malhotra",
+    "parents": "Suraj & Babita Malhotra",
+    "welcome": "Welcome from Malhotra Family",
+    "grandparents": ["Late Varsha Rani"],
+    "contacts": [
+      { "name": "Suraj Malhotra", "phone": "+919582565632" },
+      { "name": "Vicky Malhotra", "phone": "+919899139633" }
+    ]
+  },
+  "groom": {
+    "firstName": "Gaurav",
+    "surname": "Pruthi",
+    "parents": "Rakesh & Bhawna Pruthi",
+    "welcome": "Welcome from the Pruthi family",
+    "grandparents": ["Om Prakash Pruthi", "Prem Lata Pruthi"],
+    "contacts": []
+  },
+  "ceremony": {
+    "date": "2027-01-15",
+    "time": "19:00",
+    "lawn": "Monument Lawn",
+    "venue": "Jhankar Banquet and Lawns",
+    "landmark": "Asiad Tower",
+    "area": "Khel Gaon",
+    "city": "Delhi",
+    "postalCode": "110049",
+    "mapsUrl": ""
+  },
+  "story": [
+    {
+      "title": "It started at school",
+      "text": "Before there was a wedding to plan, there were just two schoolmates. That’s where Dhriti and Gaurav’s paths first crossed."
+    },
+    {
+      "title": "A question among the pines",
+      "text": "Gaurav got down on one knee with a ring. The look on Dhriti’s face says the rest."
+    },
+    {
+      "title": "Together this January",
+      "text": "Now they’re looking forward to saying their vows in Delhi, surrounded by the people they love."
+    }
+  ],
+  "brideEvents": [
+    {
+      "title": "Mehndi Ceremony",
+      "when": "Wednesday, 13 January 2027 · 11:00 AM onwards",
+      "venue": "Malhotra Residence",
+      "address": "D-13/1, New Govind Pura, Street No. 9, Krishna Nagar, Delhi 110051"
+    },
+    {
+      "title": "Cocktail Night",
+      "when": "Wednesday, 13 January 2027 · 6:30 PM onwards",
+      "venue": "SK Ceremony, Opulent Hall",
+      "address": "Infinity SK Mall, Karkarduma Metro Station, Pink Line"
+    },
+    {
+      "title": "Haldi Ceremony",
+      "when": "Friday, 15 January 2027 · 11:00 AM onwards",
+      "venue": "Malhotra Residence",
+      "address": "D-13/1, New Govind Pura, Street No. 9, Krishna Nagar, Delhi 110051"
+    }
+  ],
+  "engagement": {
+    "title": "Engagement Ceremony",
+    "when": "Thursday, 14 January 2027 · 7:00 PM onwards",
+    "venue": "The Aurelia Banquet, Andaz Hall",
+    "address": "CBD Ground, Karkardooma, Delhi 110092"
+  },
+  "groomWeddingEvents": [
+    {
+      "title": "Seherabandi",
+      "when": "Friday, 15 January 2027",
+      "details": "Time and venue to follow"
+    },
+    {
+      "title": "Baraat Meet Point",
+      "when": "Friday, 15 January 2027",
+      "details": "Meet-up time and location to follow"
+    }
+  ],
+  "wording": {
+    "coverVerse": "What took root in our school days has grown into a lifetime of love.",
+    "invitation": "Join us as we celebrate the wedding of Dhriti and Gaurav.",
+    "blessing": "With the blessings of",
+    "grace": "With the Master’s grace",
+    "headline": "It all began with a school bell",
+    "eventHeading": "Wedding details",
+    "closing": "We can’t wait to celebrate with you."
+  }
+}

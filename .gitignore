@@ -1,0 +1,4 @@
+private/
+content/extra-events.json
+dist/
+*.tmp

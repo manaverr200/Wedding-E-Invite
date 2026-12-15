@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="schedule" content="{{lockedSchedule}}">
+  <meta name="theme-color" content="#f9f3e9">
+  <title>{{couple}} • {{date}}</title>
+  <link rel="preload" href="{{scriptFont}}" as="font" type="{{scriptFontType}}" crossorigin>
+  <link rel="preload" href="assets/fonts/CormorantGaramond-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/CormorantGaramond-MediumItalic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="invite.js" defer></script>
+</head>
+<body>
+<main id="invitation-site">
+  <section id="cover" class="cover" aria-labelledby="cover-title">
+    <div class="cover-intro">
+      <p class="monogram" aria-hidden="true">{{bride.initial}}<i>&amp;</i>{{groom.initial}}</p>
+      <p class="eyebrow">You’re invited</p>
+      <h1 id="cover-title"><span>{{bride.firstName}}</span> <i>&amp;</i> <span>{{groom.firstName}}</span></h1>
+      <p class="cover-verse">{{wording.coverVerse}}</p>
+      <p class="cover-date">{{date}} <span aria-hidden="true">·</span> {{ceremony.city}}</p>
+      <div class="cover-action">
+        <button class="button" id="open-invitation" type="button"><span aria-hidden="true">✉</span> Open invitation</button>
+      </div>
+    </div>
+    <img class="cover-portrait" src="assets/images/cover-768.webp"
+         srcset="assets/images/cover-480.webp 480w, assets/images/cover-768.webp 768w, assets/images/cover-1086.webp 1086w"
+         sizes="(max-width: 720px) min(88vw, 48svh, 27rem), min(44vw, 66svh, 39rem)"
+         width="1086" height="1448" fetchpriority="high"
+         alt="Dhriti and Gaurav smiling at each other under an arch of pink flowers">
+    <div class="cover-veil" aria-hidden="true"></div>
+    {{audio}}
+  </section>
+
+  <section id="teams" class="team-screen paper" aria-labelledby="team-title" hidden>
+    <div class="team-inner">
+      <p class="monogram" aria-hidden="true">{{bride.initial}}<i>&amp;</i>{{groom.initial}}</p>
+      <h2 id="team-title" class="script-title" tabindex="-1">Whose side are you on?</h2>
+      <div class="team-options">
+        <button class="team-choice bride" type="button" data-team="bride" data-welcome="{{bride.welcome}}">
+          <span class="eyebrow">Team Bride</span>
+          <strong>{{bride.firstName}}</strong>
+          <span>{{bride.surname}} family</span>
+        </button>
+        <button class="team-choice groom" type="button" data-team="groom" data-welcome="{{groom.welcome}}">
+          <span class="eyebrow">Team Groom</span>
+          <strong>{{groom.firstName}}</strong>
+          <span>{{groom.surname}} family</span>
+        </button>
+      </div>
+      <button class="text-button" type="button" data-go="cover">Back to cover</button>
+    </div>
+  </section>
+
+  <article id="guest-invitation" hidden>
+    <header class="guest-bar">
+      <span class="eyebrow team-label" data-team-label>Team Bride</span>
+      <nav aria-label="Invitation sections">
+        <a href="#our-story">Our story</a>
+        <a href="#celebrations">Events</a>
+        <a href="#venue">Venue</a>
+      </nav>
+      <button class="text-button switch-team" type="button" data-go="teams">Switch side</button>
+    </header>
+
+    <section class="welcome paper" aria-labelledby="welcome-title">
+      <div class="section-inner">
+        <p class="grace" data-for-side="bride" hidden>{{wording.grace}}</p>
+        <div class="blessing">
+          <p class="eyebrow">{{wording.blessing}}</p>
+          <ul class="grandparents" data-for-side="bride" hidden>{{brideGrandparents}}</ul>
+          <ul class="grandparents" data-for-side="groom" hidden>{{groomGrandparents}}</ul>
+        </div>
+        <p class="eyebrow family-welcome" data-family-welcome>{{bride.welcome}}</p>
+        <h2 class="script-title" id="welcome-title" tabindex="-1">{{bride.firstName}} <i>&amp;</i> {{groom.firstName}}</h2>
+        <div class="family">
+          <div>
+            <h3>{{bride.firstName}} {{bride.surname}}</h3>
+            <p><em>Daughter of</em><br>{{bride.parents}}</p>
+          </div>
+          <i aria-hidden="true">&amp;</i>
+          <div>
+            <h3>{{groom.firstName}} {{groom.surname}}</h3>
+            <p><em>Son of</em><br>{{groom.parents}}</p>
+          </div>
+        </div>
+        <p class="invitation-line">{{wording.invitation}}</p>
+        <p class="welcome-date">
+          <time id="wedding-date" datetime="{{timestamp}}">{{weekday}}, {{date}} · {{time}} IST</time>
+        </p>
+        <p class="welcome-place">{{ceremony.lawn}}, {{ceremony.city}}</p>
+        <a class="button" href="#celebrations">See the celebrations</a>
+      </div>
+    </section>
+
+    <section id="our-story" class="story section-inner" aria-labelledby="story-title">
+      <div class="story-copy">
+        <p class="eyebrow">Our story</p>
+        <h2 class="script-title" id="story-title">{{wording.headline}}</h2>
+        <ol class="story-moments">{{storyMoments}}</ol>
+      </div>
+      <figure class="proposal">
+        <img src="assets/images/proposal.jpg" width="1200" height="1600" loading="lazy" decoding="async"
+             alt="Gaurav kneels with a ring as Dhriti reacts beneath the pine trees">
+        <figcaption>Among the pines</figcaption>
+      </figure>
+    </section>
+
+    <div class="countdown-strip" aria-label="Time until the wedding">
+      <p class="eyebrow">Until we celebrate together</p>
+      <div id="countdown" class="countdown">{{date}}</div>
+    </div>
+
+    <section id="celebrations" class="celebrations section-inner" aria-labelledby="events-title">
+      <figure class="woodland">
+        <img src="assets/images/woodland.webp" width="860" height="573" loading="lazy" decoding="async"
+             alt="Illustration of Dhriti and Gaurav leaning together under tall pines">
+      </figure>
+      <h2 class="script-title" id="events-title">{{wording.eventHeading}}</h2>
+      <ol class="event-journey" id="event-list" aria-label="Wedding events">{{weddingCard}}</ol>
+      <template id="groom-wedding-events">{{groomWeddingCards}}</template>
+    </section>
+
+    <section class="venue paper" id="venue" aria-labelledby="venue-title">
+      <div class="section-inner">
+        <h2 class="script-title" id="venue-title">Find us here</h2>
+        <p class="venue-name">{{ceremony.venue}}</p>
+        <address>{{ceremony.lawn}}<br>{{ceremony.landmark}}, {{ceremony.area}}<br>{{ceremony.city}} {{ceremony.postalCode}}</address>
+      </div>
+    </section>
+
+    {{familyContacts}}
+    <footer class="closing section-inner">
+      <figure>
+        <img src="assets/images/closing-portrait.jpg" width="960" height="1280" loading="lazy" decoding="async"
+             alt="Gaurav kisses Dhriti’s forehead in front of pink flowers">
+      </figure>
+      <div>
+        <p class="eyebrow">With love</p>
+        <h2 class="script-title">{{bride.firstName}} <i>&amp;</i> {{groom.firstName}}</h2>
+        <p>{{wording.closing}}</p>
+        <button class="text-button" type="button" data-go="cover">Return to cover</button>
+      </div>
+    </footer>
+  </article>
+  <noscript><p class="no-script">{{couple}} invite you to celebrate on {{date}} at {{time}} IST, {{ceremony.venue}}, {{ceremony.city}}. <a href="{{maps}}">Get directions</a></p></noscript>
+</main>
+</body>
+</html>
