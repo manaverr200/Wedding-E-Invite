@@ -16,11 +16,11 @@ const localTime = new Date(ceremonyDate.getTime() + 330 * 60000);
 if (!Number.isFinite(ceremonyDate.getTime()) || localTime.toISOString().slice(0, 16) !== timestamp.slice(0, 16)) {
   throw Error('Enter the ceremony date as YYYY-MM-DD and the time as HH:MM in content/wedding.json.');
 }
-const format = options => ceremonyDate.toLocaleString('en-GB', { timeZone: 'Asia/Kolkata', ...options });
-const date = format({ day: 'numeric', month: 'long', year: 'numeric' });
-const weekday = format({ weekday: 'long' });
-const hour = Number(ceremony.time.split(':')[0]);
-const time = (hour % 12 || 12) + ':' + ceremony.time.slice(3) + (hour < 12 ? ' AM' : ' PM');
+const format = (value, options) => value.toLocaleString('en-GB', { timeZone: 'Asia/Kolkata', ...options });
+const dateOptions = { day: 'numeric', month: 'long', year: 'numeric' };
+const date = format(ceremonyDate, dateOptions);
+const weekday = format(ceremonyDate, { weekday: 'long' });
+const time = formatTime(ceremony.time);
 const address = [ceremony.venue, ceremony.lawn, ceremony.landmark, ceremony.area, ceremony.city + ' ' + ceremony.postalCode].join(', ');
 const maps = ceremony.mapsUrl || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address);
 if (new URL(maps).protocol !== 'https:') throw Error('Use an HTTPS link for ceremony.mapsUrl.');
@@ -42,9 +42,31 @@ const fontCSS = fonts.map(([name, file, weight, style]) => [
   '}'
 ].join('\n')).join('\n');
 
+function formatTime(value) {
+  const hour = Number(value.slice(0, 2));
+  return (hour % 12 || 12) + ':' + value.slice(3) + (hour < 12 ? ' AM' : ' PM');
+}
+
+function eventWhen(event) {
+  if (!event.date) return event.when || 'Date and time to follow';
+
+  const eventDate = new Date(event.date + 'T00:00:00+05:30');
+  const day = format(eventDate, { weekday: 'long' }) + ', ' + format(eventDate, dateOptions);
+  const timeOfDay = event.time ? ' · ' + formatTime(event.time) + (event.onwards ? ' onwards' : '') : '';
+  return day + timeOfDay;
+}
+
+function eventStart(event) {
+  if (event.date) return Date.parse(event.date + 'T' + (event.time || '00:00') + ':00+05:30');
+
+  const [day, timeOfDay = '12:00 AM'] = (event.when || '').split(' · ');
+  const timestamp = Date.parse(day + ' ' + timeOfDay.replace(/ onwards$/, '') + ' GMT+0530');
+  return Number.isFinite(timestamp) ? timestamp : Infinity;
+}
+
 function eventCard(event) {
   const optionalText = (cls, s) => s ? '<p class="' + cls + '">' + escape(s).replaceAll('\n', '<br>') + '</p>' : '';
-  const [day, timeOfDay] = (event.when || 'Date and time to follow').split(' · ');
+  const [day, timeOfDay] = eventWhen(event).split(' · ');
   const marker = day.match(/\b(\d{1,2})\s+([A-Za-z]+)/);
   const kind = event.title.toLowerCase().replace(/[^a-z]+/g, '-');
   const directions = event.maps || (event.address
@@ -101,7 +123,7 @@ function lockSchedule() {
   const key = crypto.createHash('sha256').update(token).digest();
   const cipher = crypto.createCipheriv('aes-256-gcm', key, iv);
   const schedules = {
-    bride: brideEvents.concat(engagement).map(event => eventCard(event)).join('\n'),
+    bride: [...brideEvents, engagement].sort((a, b) => eventStart(a) - eventStart(b)).map(eventCard).join('\n'),
     groom: eventCard(engagement)
   };
   return Buffer.concat([iv, cipher.update(JSON.stringify(schedules)), cipher.final(), cipher.getAuthTag()]).toString('base64');

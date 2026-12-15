@@ -91,17 +91,23 @@ function updateCountdown() {
     clearInterval(timer);
     return;
   }
-  const minutes = Math.ceil(remaining / 60000);
-  if (minutes === lastCountdown) return;
-  lastCountdown = minutes;
+  const seconds = Math.ceil(remaining / 1000);
+  if (seconds === lastCountdown) return;
+  lastCountdown = seconds;
   const values = [
-    [Math.floor(minutes / 1440), 'Days'],
-    [Math.floor(minutes / 60) % 24, 'Hours'],
-    [minutes % 60, 'Minutes']
+    [Math.floor(seconds / 86400), 'Days'],
+    [Math.floor(seconds / 3600) % 24, 'Hours'],
+    [Math.floor(seconds / 60) % 60, 'Minutes'],
+    [seconds % 60, 'Seconds']
   ];
-  counter.innerHTML = values.map(([value, label]) =>
-    '<div>' + String(value).padStart(2, '0') + '<small>' + label + '</small></div>'
-  ).join('');
+  if (!counter.firstElementChild) {
+    counter.innerHTML = values.map(([, label]) => '<div><span></span><small>' + label + '</small></div>').join('');
+  }
+  for (const [index, [value]] of values.entries()) {
+    const number = counter.children[index].firstElementChild;
+    const text = String(value).padStart(2, '0');
+    if (number.textContent !== text) number.textContent = text;
+  }
 }
 
 let milestoneObserver;
@@ -144,7 +150,7 @@ function showPage(page, side, focus = true) {
     for (const item of invitation.querySelectorAll('[data-for-side]')) {
       item.hidden = item.dataset.forSide !== side;
     }
-    timer = setInterval(updateCountdown, 15000);
+    timer = setInterval(updateCountdown, 1000);
     updateCountdown();
   }
   if (focus) {

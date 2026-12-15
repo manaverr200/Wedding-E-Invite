@@ -46,26 +46,36 @@
   "brideEvents": [
     {
       "title": "Mehndi Ceremony",
-      "when": "Wednesday, 13 January 2027 · 11:00 AM onwards",
+      "date": "2027-01-13",
+      "time": "11:00",
+      "onwards": true,
       "venue": "Malhotra Residence",
-      "address": "D-13/1, New Govind Pura, Street No. 9, Krishna Nagar, Delhi 110051"
+      "address": "D-13/1, New Govind Pura, Street No. 9, Krishna Nagar, Delhi 110051",
+      "maps": "https://www.google.com/maps/dir/?api=1&destination=28.648837%2C77.28391"
     },
     {
       "title": "Cocktail Night",
-      "when": "Wednesday, 13 January 2027 · 6:30 PM onwards",
+      "date": "2027-01-13",
+      "time": "18:30",
+      "onwards": true,
       "venue": "SK Ceremony, Opulent Hall",
       "address": "Infinity SK Mall, Karkarduma Metro Station, Pink Line"
     },
     {
       "title": "Haldi Ceremony",
-      "when": "Friday, 15 January 2027 · 11:00 AM onwards",
+      "date": "2027-01-15",
+      "time": "11:00",
+      "onwards": true,
       "venue": "Malhotra Residence",
-      "address": "D-13/1, New Govind Pura, Street No. 9, Krishna Nagar, Delhi 110051"
+      "address": "D-13/1, New Govind Pura, Street No. 9, Krishna Nagar, Delhi 110051",
+      "maps": "https://www.google.com/maps/dir/?api=1&destination=28.648837%2C77.28391"
     }
   ],
   "engagement": {
     "title": "Engagement Ceremony",
-    "when": "Thursday, 14 January 2027 · 7:00 PM onwards",
+    "date": "2027-01-14",
+    "time": "19:00",
+    "onwards": true,
     "venue": "The Aurelia Banquet, Andaz Hall",
     "address": "CBD Ground, Karkardooma, Delhi 110092"
   },
