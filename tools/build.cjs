@@ -7,7 +7,7 @@ const dist = path.join(root, 'dist');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const exists = file => fs.existsSync(path.join(root, file));
 const data = JSON.parse(read('content/wedding.json'));
-const { bride, groom, ceremony, story, brideEvents, engagement, groomWeddingEvents } = data;
+const { bride, groom, ceremony, story, brideEvents, engagement } = data;
 const escape = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
 const timestamp = ceremony.date + 'T' + ceremony.time + ':00+05:30';
@@ -141,12 +141,11 @@ const content = {
 };
 const fragments = {
   audio: exists(track) ? '<audio id="invitation-track" src="' + track + '" preload="none" loop></audio>' : '',
-  brideGrandparents: bride.grandparents.map(name => '<li>' + escape(name) + '</li>').join('\n'),
-  groomGrandparents: groom.grandparents.map(name => '<li>' + escape(name) + '</li>').join('\n'),
+  brideGrandparents: escape(bride.grandparents.join(' & ')),
+  groomGrandparents: escape(groom.grandparents.join(' & ')),
   storyMoments: story.map(({ title, text }) =>
     '<li><h3>' + escape(title) + '</h3><p>' + escape(text) + '</p></li>'
   ).join('\n'),
-  groomWeddingCards: groomWeddingEvents.map(event => eventCard(event)).join('\n'),
   weddingCard: eventCard({
     title: 'Wedding Ceremony',
     when: weekday + ', ' + date + ' · ' + time + ' IST',
@@ -168,7 +167,7 @@ const publicFiles = [
   ...fonts.map(([, file]) => 'assets/fonts/' + file),
   ...['cormorantgaramond', 'greatvibes', 'jost'].map(name => 'assets/fonts/licenses/' + name + '.txt'),
   ...['cover-480.webp', 'cover-768.webp', 'cover-1086.webp', 'bloom.webp', 'woodland.webp',
-      'proposal.jpg', 'closing-portrait.jpg'].map(name => 'assets/images/' + name)
+      'proposal.jpg', 'closing-portrait.jpg', 'ganesha.svg'].map(name => 'assets/images/' + name)
 ];
 if (exists(track)) publicFiles.push(track);
 

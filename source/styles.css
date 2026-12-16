@@ -283,14 +283,12 @@ section[id] { scroll-margin-top: 1.5rem; }
   outline: .5rem solid var(--ivory);
   transform: translate(-50%, 50%) rotate(45deg);
 }
-.grace { font-size: 1rem; font-style: italic; margin-bottom: 1.3rem; }
+.invocation { margin-bottom: 1.3rem; }
+.ganesha { width: 5.5rem; margin: 0 auto .45rem; }
+.grace { font-size: 1.1rem; font-style: italic; }
+.mantra { color: #795738; font: 500 1.3rem/1.5 "Nirmala UI", Mangal, sans-serif; }
 .blessing { margin-bottom: 2.4rem; }
-.grandparents {
-  list-style: none;
-  padding: 0;
-  margin: .25rem 0 0;
-  font-size: 1.35rem;
-}
+.grandparents { margin: .35rem auto 0; font-size: 1.35rem; text-wrap: balance; }
 .family-welcome { color: var(--rose); }
 .welcome .script-title { margin: .55rem 0 1.35rem; }
 .family {
@@ -304,9 +302,7 @@ section[id] { scroll-margin-top: 1.5rem; }
 .family h3 { font-size: clamp(1.45rem, 3vw, 2.3rem); font-weight: 600; }
 .family p { margin-top: .35rem; }
 .family > i { font: 400 2.65rem/1 var(--script); color: var(--rose); }
-.invitation-line { max-width: 32rem; margin: 0 auto 1.25rem; font-size: 1.45rem; }
-.welcome-date { font-size: 1.35rem; font-weight: 600; }
-.welcome-place { margin-bottom: 1.15rem; }
+.invitation-line { max-width: 32rem; margin-inline: auto; font-size: 1.45rem; }
 
 /* Story and photos */
 .story, .closing {
@@ -330,22 +326,60 @@ section[id] { scroll-margin-top: 1.5rem; }
   margin-inline: auto;
 }
 figcaption { padding: .62rem .35rem .28rem; font-size: .82rem; text-align: center; }
-.countdown-strip {
-  padding: 1.75rem 1rem;
-  background: var(--sage);
-  border-block: 1px solid #c4d1c4;
+.date-reveal {
+  padding: clamp(2rem, 5vw, 3.15rem) 0;
+  background: #eef0e7;
+  border-bottom: 1px solid #c4d1c4;
   text-align: center;
 }
+.date-reveal .eyebrow { color: var(--dark); }
+.scratch-ticket {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: min(100%, 24rem);
+  aspect-ratio: 600 / 192;
+  margin: .8rem auto .3rem;
+  border: 1px solid #ac8a5d;
+  border-radius: .55rem;
+  background: #fdf7e9;
+  box-shadow: 0 .35rem 1rem #5b4d3220;
+}
+.scratch-date {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  gap: .2rem;
+  line-height: 1.1;
+}
+.scratch-date:focus-visible { outline-offset: -5px; }
+.scratch-ticket:not(.has-foil, .is-revealed) .scratch-date { visibility: hidden; }
+.scratch-date span { font: 500 .72rem/1.25 var(--label); letter-spacing: .17em; text-transform: uppercase; }
+.scratch-date time { font-size: clamp(1.55rem, 6vw, 2.35rem); font-weight: 600; }
+.scratch-foil {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+.scratch-ticket.is-revealed .scratch-foil { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .scratch-foil { transition: opacity .34s ease-out; }
+}
+.date-reveal .text-button { color: var(--dark); }
 .countdown {
   display: flex;
   justify-content: center;
-  gap: clamp(.9rem, 5vw, 2.8rem);
-  margin-top: .3rem;
+  gap: clamp(.65rem, 4.5vw, 2.35rem);
+  margin-top: .8rem;
 }
-.countdown div { font-size: clamp(1.75rem, 5vw, 2.7rem); font-variant-numeric: tabular-nums; }
+.countdown div { min-width: 4ch; font-size: clamp(1.65rem, 5vw, 2.65rem); font-variant-numeric: tabular-nums; }
 .countdown small { display: block; font-size: .72rem; text-transform: uppercase; }
 
-/* Schedule and venue */
+/* Event timeline */
 .celebrations { text-align: center; padding: clamp(3.5rem, 7vw, 6rem) 0; }
 .woodland { max-width: 33rem; margin: 0 auto 2.35rem; border: 1px solid var(--line); }
 .celebrations .script-title { margin-bottom: 1.4rem; }
@@ -458,13 +492,6 @@ figcaption { padding: .62rem .35rem .28rem; font-size: .82rem; text-align: cente
   .event-milestone.waiting-for-scroll:not(:focus-within) > * { opacity: 0; transform: translateY(1.2rem); }
 }
 
-.venue {
-  text-align: center;
-  border-block: 1px solid var(--line);
-  padding: clamp(4rem, 7vw, 6rem) 0;
-}
-.venue-name { font-size: clamp(1.45rem, 3.2vw, 2rem); font-weight: 600; margin: .45rem 0; }
-.venue address { font-style: normal; }
 .family-contact { text-align: center; padding-top: 2.5rem; }
 .contact-list { width: min(100% - 2.4rem, 26rem); margin: 1.15rem auto 0; padding: 0; list-style: none; }
 .contact-row {

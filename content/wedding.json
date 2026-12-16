@@ -4,10 +4,12 @@
     "surname": "Malhotra",
     "parents": "Suraj & Babita Malhotra",
     "welcome": "Welcome from Malhotra Family",
-    "grandparents": ["Late Varsha Rani"],
+    "grandparents": ["Late Smt. Varsha Rani"],
     "contacts": [
       { "name": "Suraj Malhotra", "phone": "+919582565632" },
-      { "name": "Vicky Malhotra", "phone": "+919899139633" }
+      { "name": "Vicky Malhotra", "phone": "+919899139633" },
+      { "name": "Babita Malhotra", "phone": "+918800466848" },
+      { "name": "Monika Malhotra", "phone": "+919643412006" }
     ]
   },
   "groom": {
@@ -15,12 +17,17 @@
     "surname": "Pruthi",
     "parents": "Rakesh & Bhawna Pruthi",
     "welcome": "Welcome from the Pruthi family",
-    "grandparents": ["Om Prakash Pruthi", "Prem Lata Pruthi"],
-    "contacts": []
+    "grandparents": ["Late Shri Om Prakash Pruthi", "Late Smt. Prem Lata Pruthi"],
+    "contacts": [
+      { "name": "Rakesh Pruthi", "phone": "+919818263943" },
+      { "name": "Anoop Pruthi", "phone": "+919899158224" },
+      { "name": "Bhavuk Pruthi", "phone": "+918076306519" },
+      { "name": "Bhawna Pruthi", "phone": "+917678552524" }
+    ]
   },
   "ceremony": {
     "date": "2027-01-15",
-    "time": "19:00",
+    "time": "20:30",
     "lawn": "Monument Lawn",
     "venue": "Jhankar Banquet and Lawns",
     "landmark": "Asiad Tower",
@@ -79,25 +86,14 @@
     "venue": "The Aurelia Banquet, Andaz Hall",
     "address": "CBD Ground, Karkardooma, Delhi 110092"
   },
-  "groomWeddingEvents": [
-    {
-      "title": "Seherabandi",
-      "when": "Friday, 15 January 2027",
-      "details": "Time and venue to follow"
-    },
-    {
-      "title": "Baraat Meet Point",
-      "when": "Friday, 15 January 2027",
-      "details": "Meet-up time and location to follow"
-    }
-  ],
   "wording": {
     "coverVerse": "What took root in our school days has grown into a lifetime of love.",
-    "invitation": "Join us as we celebrate the wedding of Dhriti and Gaurav.",
-    "blessing": "With the blessings of",
-    "grace": "With the Master’s grace",
+    "invitation": "Join us as we celebrate the wedding of",
+    "blessing": "With the Divine blessings of our beloved elders",
+    "grace": "With the Master’s Grace",
+    "mantra": "ॐ श्री गणेशाय नमः",
     "headline": "It all began with a school bell",
-    "eventHeading": "Wedding details",
+    "eventHeading": "Event Details",
     "closing": "We can’t wait to celebrate with you."
   }
 }
