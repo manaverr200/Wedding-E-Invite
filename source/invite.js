@@ -6,23 +6,21 @@ const startAt = Date.parse(document.getElementById('wedding-date').dateTime);
 const counter = document.getElementById('countdown');
 const dateTicket = document.getElementById('scratch-ticket');
 const dateResult = document.getElementById('scratch-date');
+const datePrompt = document.getElementById('date-reveal-title');
 const revealButton = document.getElementById('reveal-date');
+const scratchFlowers = document.getElementById('scratch-flowers');
 const track = document.getElementById('invitation-track');
 const teamLabel = document.querySelector('[data-team-label]');
-const familyWelcome = document.querySelector('[data-family-welcome]');
 const teamButtons = document.querySelectorAll('[data-team]');
 const openingButton = document.getElementById('open-invitation');
 const coverVeil = cover.querySelector('.cover-veil');
 const eventList = document.getElementById('event-list');
 const weddingCard = eventList.firstElementChild;
-const family = invitation.querySelector('.family');
-const familyDivider = family.querySelector('i');
-const familyBlocks = {
-  bride: family.querySelector('[data-family="bride"]'),
-  groom: family.querySelector('[data-family="groom"]')
+const welcome = invitation.querySelector('.welcome');
+const welcomeTitles = {
+  bride: document.getElementById('welcome-title'),
+  groom: document.getElementById('groom-welcome-title')
 };
-const coupleTitles = invitation.querySelectorAll('[data-couple-title]');
-const invitationNames = invitation.querySelector('[data-invitation-names]');
 let timer;
 let lastCountdown;
 let schedule;
@@ -127,16 +125,36 @@ function startCountdown() {
   updateCountdown();
 }
 
+function releaseFlowers() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const flowers = document.createDocumentFragment();
+  for (let index = 0; index < 28; index += 1) {
+    const flower = document.createElement('span');
+    flower.className = 'falling-flower';
+    flower.style.left = (3 + (index % 7) * 14 + Math.random() * 9) + '%';
+    flower.style.backgroundPositionX = ['0%', '33.333%', '66.667%', '100%'][index % 4];
+    flower.style.setProperty('--size', (index % 4 === 3 ? 13 : 20 + Math.random() * 15) + 'px');
+    flower.style.setProperty('--delay', (160 + Math.floor(index / 7) * 480 + Math.random() * 260) + 'ms');
+    flower.style.setProperty('--fall', (2100 + Math.random() * 950) + 'ms');
+    flower.style.setProperty('--drift', (Math.random() * 88 - 44) + 'px');
+    flower.style.setProperty('--spin', (Math.random() * 180 - 90) + 'deg');
+    flowers.append(flower);
+  }
+  scratchFlowers.append(flowers);
+}
+
 function revealDate() {
   if (dateRevealed) return;
   dateRevealed = true;
   dateTicket.classList.add('is-revealed');
   dateResult.removeAttribute('aria-hidden');
-  document.getElementById('date-reveal-title').textContent = 'The wedding date';
+  datePrompt.textContent = 'The wedding date';
   if (document.activeElement === revealButton) dateResult.focus({ preventScroll: true });
   revealButton.hidden = true;
   counter.hidden = false;
   startCountdown();
+  releaseFlowers();
 }
 
 function setupScratchCard() {
@@ -145,38 +163,34 @@ function setupScratchCard() {
   if (!paint) return;
 
   const { width, height } = foil;
-  const sheen = paint.createLinearGradient(0, height, width, 0);
-  sheen.addColorStop(0, '#ba975e');
-  sheen.addColorStop(.38, '#e5cea1');
-  sheen.addColorStop(.56, '#f1dfb8');
-  sheen.addColorStop(1, '#baa071');
-  paint.fillStyle = sheen;
-  paint.fillRect(0, 0, width, height);
-  for (let y = 1; y < height; y += 3) {
-    paint.fillStyle = y % 2 ? '#684d3408' : '#fff9e618';
-    paint.fillRect(0, y, width, 1);
-  }
-  paint.strokeStyle = '#6e4c2b76';
-  paint.strokeRect(13, 13, width - 26, height - 26);
-  paint.strokeStyle = '#fff5dcbb';
-  paint.strokeRect(18, 18, width - 36, height - 36);
-  paint.beginPath();
-  paint.moveTo(width / 2, height / 2 - 13);
-  paint.quadraticCurveTo(width / 2 + 3, height / 2 - 3, width / 2 + 13, height / 2);
-  paint.quadraticCurveTo(width / 2 + 3, height / 2 + 3, width / 2, height / 2 + 13);
-  paint.quadraticCurveTo(width / 2 - 3, height / 2 + 3, width / 2 - 13, height / 2);
-  paint.quadraticCurveTo(width / 2 - 3, height / 2 - 3, width / 2, height / 2 - 13);
-  paint.fillStyle = '#8c6a3e';
-  paint.fill();
-  foil.hidden = false;
-  dateTicket.classList.add('has-foil');
-
-  paint.globalCompositeOperation = 'destination-out';
   paint.lineCap = 'round';
   paint.lineWidth = 52;
   let activePointer;
   let previousPoint;
   let lastCheck = 0;
+
+  function paintFoil() {
+    const capturedPointer = activePointer;
+    activePointer = undefined;
+    if (capturedPointer !== undefined && foil.hasPointerCapture(capturedPointer)) {
+      foil.releasePointerCapture(capturedPointer);
+    }
+    lastCheck = 0;
+    paint.globalCompositeOperation = 'source-over';
+    const sheen = paint.createLinearGradient(0, height, width, 0);
+    sheen.addColorStop(0, '#b09562');
+    sheen.addColorStop(.45, '#e7ce98');
+    sheen.addColorStop(.58, '#ead2a0');
+    sheen.addColorStop(1, '#b39765');
+    paint.fillStyle = sheen;
+    paint.fillRect(0, 0, width, height);
+    paint.fillStyle = '#5c4124';
+    paint.font = '25px Georgia, serif';
+    paint.textAlign = 'center';
+    paint.textBaseline = 'middle';
+    paint.fillText('SCRATCH HERE', width / 2, height / 2);
+    paint.globalCompositeOperation = 'destination-out';
+  }
 
   function pointAt(event) {
     const bounds = foil.getBoundingClientRect();
@@ -189,7 +203,7 @@ function setupScratchCard() {
   function checkCoverage(time) {
     lastCheck = time;
     const pixels = paint.getImageData(0, 0, width, height).data;
-    const threshold = width * height / 4 * .34;
+    const threshold = width * height / 4 * .39;
     let cleared = 0;
     for (let alpha = 3; alpha < pixels.length; alpha += 16) {
       if (pixels[alpha] < 64) cleared += 1;
@@ -224,10 +238,28 @@ function setupScratchCard() {
     activePointer = undefined;
     if (!dateRevealed) checkCoverage(event.timeStamp);
   });
+  foil.hidden = false;
+  dateTicket.classList.add('has-foil');
+  return paintFoil;
 }
 
+const resetFoil = setupScratchCard();
 revealButton.addEventListener('click', revealDate);
-setupScratchCard();
+scratchFlowers.addEventListener('animationend', event => event.target.remove());
+
+function resetDateReveal() {
+  clearInterval(timer);
+  lastCountdown = undefined;
+  dateRevealed = false;
+  dateTicket.classList.remove('is-revealed');
+  dateResult.setAttribute('aria-hidden', 'true');
+  datePrompt.textContent = 'Save the date';
+  revealButton.hidden = false;
+  counter.hidden = true;
+  counter.replaceChildren();
+  scratchFlowers.replaceChildren();
+  resetFoil?.();
+}
 
 let milestoneObserver;
 
@@ -250,30 +282,20 @@ function revealMilestones() {
   }
 }
 
-function orderCouple(side) {
-  const first = familyBlocks[side];
-  const second = familyBlocks[side === 'bride' ? 'groom' : 'bride'];
-  family.insertBefore(first, familyDivider);
-  family.append(second);
-  for (const title of coupleTitles) {
-    title.firstElementChild.textContent = first.dataset.firstName;
-    title.lastElementChild.textContent = second.dataset.firstName;
-  }
-  invitationNames.textContent = first.dataset.firstName + ' and ' + second.dataset.firstName;
-}
-
 function showPage(page, side, focus = true) {
   clearInterval(timer);
   for (const [name, element] of Object.entries(pages)) element.hidden = name !== page;
   if (page === 'cover') track?.pause();
   else coverVeil.remove();
-  if (page !== 'invitation') invitation.classList.remove('entering-details');
+  if (page !== 'invitation') {
+    invitation.classList.remove('entering-details');
+    scratchFlowers.replaceChildren();
+  }
   if (page === 'invitation') {
     const choice = document.querySelector('[data-team="' + side + '"]');
     invitation.dataset.side = side;
     teamLabel.textContent = choice.querySelector('.eyebrow').textContent;
-    familyWelcome.textContent = choice.dataset.welcome;
-    orderCouple(side);
+    welcome.setAttribute('aria-labelledby', welcomeTitles[side].id);
     eventList.replaceChildren();
     if (schedule) eventList.insertAdjacentHTML('beforeend', schedule[side]);
     eventList.append(weddingCard);
@@ -281,11 +303,11 @@ function showPage(page, side, focus = true) {
     for (const item of invitation.querySelectorAll('[data-for-side]')) {
       item.hidden = item.dataset.forSide !== side;
     }
-    if (dateRevealed) startCountdown();
+    resetDateReveal();
   }
   if (focus) {
     window.scrollTo(0, 0);
-    const focusTargets = { cover: openingButton, teams: document.getElementById('team-title'), invitation: document.getElementById('welcome-title') };
+    const focusTargets = { cover: openingButton, teams: document.getElementById('team-title'), invitation: welcomeTitles[side] };
     focusTargets[page].focus({ preventScroll: true });
   }
 }
@@ -344,5 +366,8 @@ function restorePage(state, focus) {
 }
 
 window.addEventListener('popstate', event => restorePage(event.state, true));
+window.addEventListener('pageshow', event => {
+  if (event.persisted && !invitation.hidden) resetDateReveal();
+});
 restorePage(saved, false);
 revealCover();

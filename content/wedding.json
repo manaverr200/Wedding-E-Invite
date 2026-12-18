@@ -3,6 +3,7 @@
     "firstName": "Dhriti",
     "surname": "Malhotra",
     "parents": "Suraj & Babita Malhotra",
+    "formalParents": "Mrs. Babita Malhotra and Mr. Suraj Malhotra",
     "welcome": "Welcome from Malhotra Family",
     "grandparents": ["Late Smt. Varsha Rani"],
     "contacts": [
@@ -16,13 +17,12 @@
     "firstName": "Gaurav",
     "surname": "Pruthi",
     "parents": "Rakesh & Bhawna Pruthi",
-    "welcome": "Welcome from the Pruthi family",
-    "grandparents": ["Late Shri Om Prakash Pruthi", "Late Smt. Prem Lata Pruthi"],
+    "formalParents": "Mrs. Bhawna Pruthi and Mr. Rakesh Pruthi",
+    "grandparents": ["Late Smt. Prem Lata", "Shri Om Prakash Pruthi"],
     "contacts": [
       { "name": "Rakesh Pruthi", "phone": "+919818263943" },
       { "name": "Anoop Pruthi", "phone": "+919899158224" },
-      { "name": "Bhavuk Pruthi", "phone": "+918076306519" },
-      { "name": "Bhawna Pruthi", "phone": "+917678552524" }
+      { "name": "Bhavuk Pruthi", "phone": "+918076306519" }
     ]
   },
   "ceremony": {
@@ -38,16 +38,16 @@
   },
   "story": [
     {
-      "title": "It started at school",
-      "text": "Before there was a wedding to plan, there were just two schoolmates. That’s where Dhriti and Gaurav’s paths first crossed."
+      "title": "A little ‘Hi’",
+      "text": "It all started with a little “Hi” after basketball practice, an innocent wave that unknowingly became the beginning of something beautiful. He fell first, she took a little convincing, and finally, in 2016, two schoolmates became something much more special."
     },
     {
-      "title": "A question among the pines",
-      "text": "Gaurav got down on one knee with a ring. The look on Dhriti’s face says the rest."
+      "title": "Growing up together",
+      "text": "From sharing school memories to growing up together, standing by each other through every high and low, their bond only grew stronger."
     },
     {
-      "title": "Together this January",
-      "text": "Now they’re looking forward to saying their vows in Delhi, surrounded by the people they love."
+      "title": "A forever-worthy yes",
+      "text": "Years later, under beautiful pine trees, came a dream ring and a forever-worthy YES!"
     }
   ],
   "brideEvents": [
@@ -92,8 +92,11 @@
     "blessing": "With the Divine blessings of our beloved elders",
     "grace": "With the Master’s Grace",
     "mantra": "ॐ श्री गणेशाय नमः",
-    "headline": "It all began with a school bell",
+    "headline": "How It All Began",
+    "storyLead": "Some love stories are written in the stars, while theirs began in school!",
+    "storyEnding": "And now, the two school sweethearts are ready to turn their beautiful love story into a lifetime of togetherness. ❤️",
     "eventHeading": "Event Details",
-    "closing": "We can’t wait to celebrate with you."
+    "closingFamilies": "Pruthi’s and Malhotra’s",
+    "closing": "Your presence will make our celebrations more beautiful."
   }
 }

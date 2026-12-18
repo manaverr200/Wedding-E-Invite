@@ -12,7 +12,7 @@
   .cover-portrait { width: min(88vw, 48svh, 27rem); margin-block: .45rem; }
   .cover::before, .cover::after { width: 42vw; }
   .cover-verse { margin-block: .45rem .6rem; max-width: 30ch; font-size: 1.25rem; }
-  .cover .monogram { width: 2.5rem; margin-bottom: .6rem; font-size: 1.15rem; }
+  .cover .monogram { width: 3.55rem; margin-bottom: .5rem; }
   .cover-date { font-size: .76rem; }
   .cover-action { margin-top: 1rem; }
   .team-options { gap: .65rem; }

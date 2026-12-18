@@ -17,8 +17,7 @@
 <main id="invitation-site">
   <section id="cover" class="cover" aria-labelledby="cover-title">
     <div class="cover-intro">
-      <p class="monogram" aria-hidden="true">{{bride.initial}}<i>&amp;</i>{{groom.initial}}</p>
-      <p class="eyebrow">You’re invited</p>
+      <img class="monogram" src="assets/images/monogram.svg" width="120" height="120" alt="">
       <h1 id="cover-title"><span>{{bride.firstName}}</span> <i>&amp;</i> <span>{{groom.firstName}}</span></h1>
       <p class="cover-verse">{{wording.coverVerse}}</p>
       <p class="cover-date">{{ceremony.city}}</p>
@@ -37,15 +36,15 @@
 
   <section id="teams" class="team-screen paper" aria-labelledby="team-title" hidden>
     <div class="team-inner">
-      <p class="monogram" aria-hidden="true">{{bride.initial}}<i>&amp;</i>{{groom.initial}}</p>
+      <img class="monogram" src="assets/images/monogram.svg" width="120" height="120" alt="">
       <h2 id="team-title" class="script-title" tabindex="-1">Whose side are you on?</h2>
       <div class="team-options">
-        <button class="team-choice bride" type="button" data-team="bride" data-welcome="{{bride.welcome}}">
+        <button class="team-choice bride" type="button" data-team="bride">
           <span class="eyebrow">Team Bride</span>
           <strong>{{bride.firstName}}</strong>
           <span>{{bride.surname}} family</span>
         </button>
-        <button class="team-choice groom" type="button" data-team="groom" data-welcome="{{groom.welcome}}">
+        <button class="team-choice groom" type="button" data-team="groom">
           <span class="eyebrow">Team Groom</span>
           <strong>{{groom.firstName}}</strong>
           <span>{{groom.surname}} family</span>
@@ -77,32 +76,41 @@
           <p class="grandparents" data-for-side="bride" hidden>{{brideGrandparents}}</p>
           <p class="grandparents" data-for-side="groom" hidden>{{groomGrandparents}}</p>
         </div>
-        <p class="eyebrow family-welcome" data-family-welcome>{{bride.welcome}}</p>
-        <h2 class="script-title" id="welcome-title" data-couple-title tabindex="-1"><span>{{bride.firstName}}</span> <i>&amp;</i> <span>{{groom.firstName}}</span></h2>
-        <div class="family">
-          <div data-family="bride" data-first-name="{{bride.firstName}}">
-            <h3>{{bride.firstName}} {{bride.surname}}</h3>
-            <p><em>Daughter of</em><br>{{bride.parents}}</p>
+        <div data-for-side="bride" hidden>
+          <p class="eyebrow family-welcome">{{bride.welcome}}</p>
+          <h2 class="script-title" id="welcome-title" tabindex="-1">{{bride.firstName}} <i>&amp;</i> {{groom.firstName}}</h2>
+          <div class="family">
+            <div>
+              <h3>{{bride.firstName}} {{bride.surname}}</h3>
+              <p><em>Daughter of</em><br>{{bride.parents}}</p>
+            </div>
+            <i aria-hidden="true">&amp;</i>
+            <div>
+              <h3>{{groom.firstName}} {{groom.surname}}</h3>
+              <p><em>Son of</em><br>{{groom.parents}}</p>
+            </div>
           </div>
-          <i aria-hidden="true">&amp;</i>
-          <div data-family="groom" data-first-name="{{groom.firstName}}">
-            <h3>{{groom.firstName}} {{groom.surname}}</h3>
-            <p><em>Son of</em><br>{{groom.parents}}</p>
-          </div>
+          <p class="invitation-line">{{wording.invitation}} {{bride.firstName}} and {{groom.firstName}}.</p>
         </div>
-        <p class="invitation-line">{{wording.invitation}} <span data-invitation-names>{{bride.firstName}} and {{groom.firstName}}</span>.</p>
+        <div class="groom-letter" data-for-side="groom" hidden>
+          <p class="letter-parents">{{groom.formalParents}}</p>
+          <p class="letter-request">Request the pleasure of your gracious presence at the wedding ceremony of their beloved son</p>
+          <h2 class="letter-name" id="groom-welcome-title" tabindex="-1">{{groom.firstName}} {{groom.surname}}</h2>
+          <p class="letter-with">with</p>
+          <p class="letter-name">{{bride.firstName}} {{bride.surname}}</p>
+          <p class="letter-daughter">Daughter of {{bride.formalParents}}</p>
+        </div>
       </div>
     </section>
 
     <section class="date-reveal" aria-labelledby="date-reveal-title">
       <div class="section-inner">
-        <h2 class="eyebrow" id="date-reveal-title">Scratch here to reveal the date</h2>
+        <h2 class="eyebrow" id="date-reveal-title">Save the date</h2>
         <div class="scratch-ticket" id="scratch-ticket">
           <div class="scratch-date" id="scratch-date" aria-hidden="true" tabindex="-1">
-            <span>{{weekday}}</span>
             <time id="wedding-date" datetime="{{timestamp}}">{{date}}</time>
           </div>
-          <canvas class="scratch-foil" width="600" height="192" aria-hidden="true" hidden></canvas>
+          <canvas class="scratch-foil" width="600" height="144" aria-hidden="true" hidden></canvas>
         </div>
         <button class="text-button" id="reveal-date" type="button" aria-controls="scratch-date countdown">Reveal date</button>
         <div id="countdown" class="countdown" role="timer" aria-label="Time until the wedding" hidden></div>
@@ -110,10 +118,15 @@
     </section>
 
     <section id="our-story" class="story section-inner" aria-labelledby="story-title">
+      <header class="story-heading">
+        <p class="eyebrow story-kicker">Our journey</p>
+        <h2 id="story-title">{{wording.headline}}</h2>
+        <div class="story-ornament" aria-hidden="true"><span></span></div>
+        <p class="story-lead">{{wording.storyLead}}</p>
+      </header>
       <div class="story-copy">
-        <p class="eyebrow">Our story</p>
-        <h2 class="script-title" id="story-title">{{wording.headline}}</h2>
         <ol class="story-moments">{{storyMoments}}</ol>
+        <p class="story-ending">{{wording.storyEnding}}</p>
       </div>
       <figure class="proposal">
         <img src="assets/images/proposal.jpg" width="1200" height="1600" loading="lazy" decoding="async"
@@ -139,12 +152,13 @@
       </figure>
       <div>
         <p class="eyebrow">With love</p>
-        <h2 class="script-title" data-couple-title><span>{{bride.firstName}}</span> <i>&amp;</i> <span>{{groom.firstName}}</span></h2>
+        <h2 class="script-title">{{wording.closingFamilies}}</h2>
         <p>{{wording.closing}}</p>
         <button class="text-button" type="button" data-go="cover">Return to cover</button>
       </div>
     </footer>
   </article>
+  <div class="scratch-flowers" id="scratch-flowers" aria-hidden="true"></div>
   <noscript><p class="no-script">{{couple}} invite you to celebrate on {{date}} at {{time}} IST, {{ceremony.venue}}, {{ceremony.city}}. <a href="{{maps}}">Get directions</a></p></noscript>
 </main>
 </body>

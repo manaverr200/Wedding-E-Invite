@@ -132,8 +132,6 @@ function lockSchedule() {
 const track = 'assets/music/invitation.mp3';
 const content = {
   ...data,
-  bride: { ...bride, initial: [...bride.firstName][0] },
-  groom: { ...groom, initial: [...groom.firstName][0] },
   couple, date, weekday, time, timestamp, maps,
   lockedSchedule: lockSchedule(),
   scriptFont: 'assets/fonts/' + fonts[0][1],
@@ -167,7 +165,7 @@ const publicFiles = [
   ...fonts.map(([, file]) => 'assets/fonts/' + file),
   ...['cormorantgaramond', 'greatvibes', 'jost'].map(name => 'assets/fonts/licenses/' + name + '.txt'),
   ...['cover-480.webp', 'cover-768.webp', 'cover-1086.webp', 'bloom.webp', 'woodland.webp',
-      'proposal.jpg', 'closing-portrait.jpg', 'ganesha.svg'].map(name => 'assets/images/' + name)
+      'proposal.jpg', 'closing-portrait.jpg', 'ganesha.svg', 'monogram.svg', 'reveal-flowers.svg'].map(name => 'assets/images/' + name)
 ];
 if (exists(track)) publicFiles.push(track);
 

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 36">
+  <defs>
+    <path id="petal" d="M18 18C11 14 12 3 18 2c6 1 7 12 0 16Z"/>
+    <g id="bloom">
+      <use href="#petal"/><use href="#petal" transform="rotate(45 18 18)"/>
+      <use href="#petal" transform="rotate(90 18 18)"/><use href="#petal" transform="rotate(135 18 18)"/>
+      <use href="#petal" transform="rotate(180 18 18)"/><use href="#petal" transform="rotate(225 18 18)"/>
+      <use href="#petal" transform="rotate(270 18 18)"/><use href="#petal" transform="rotate(315 18 18)"/>
+    </g>
+  </defs>
+  <g>
+    <use href="#bloom" fill="#cc4e18"/>
+    <use href="#bloom" fill="#f48b2f" transform="translate(3 3) scale(.8333) rotate(22 18 18)"/>
+    <circle cx="18" cy="18" r="5.5" fill="#eaae35"/>
+    <circle cx="18" cy="18" r="2.25" fill="#fff2ac"/>
+  </g>
+  <g transform="translate(36)">
+    <use href="#bloom" fill="#e6a729"/>
+    <use href="#bloom" fill="#ffce49" transform="translate(3 3) scale(.8333) rotate(20 18 18)"/>
+    <circle cx="18" cy="18" r="6.2" fill="#945222"/>
+    <circle cx="18" cy="18" r="3.2" fill="#d58932"/>
+  </g>
+  <g transform="translate(72)">
+    <path d="M17 29C20 22 27 20 33 22c-2 6-9 9-16 7Zm1 1C10 31 5 27 3 22c8-1 13 2 15 8Z" fill="#708c53"/>
+    <use href="#bloom" fill="#a33b65" transform="translate(2 2) scale(.89)"/>
+    <use href="#bloom" fill="#d75e8e" transform="translate(5 5) scale(.72) rotate(22 18 18)"/>
+    <circle cx="18" cy="18" r="3.4" fill="#f6ba54"/>
+  </g>
+  <g transform="translate(108)">
+    <use href="#bloom" fill="#eca9be" transform="translate(3 3) scale(.83)"/>
+    <use href="#bloom" fill="#f9ccda" transform="translate(6 6) scale(.67) rotate(20 18 18)"/>
+    <circle cx="18" cy="18" r="3.4" fill="#d47d99"/>
+    <circle cx="18" cy="18" r="1.35" fill="#fff1c1"/>
+  </g>
+</svg>
