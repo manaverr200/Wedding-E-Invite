@@ -28,11 +28,7 @@
   .event-card { border-radius: 2.5rem .45rem 2.5rem .45rem; padding: 1.7rem .85rem; }
   .event-card h3 { font-size: clamp(1.85rem, 7.2vw, 2.85rem); }
   .event-date { font-size: .7rem; letter-spacing: .1em; }
-  .family { gap: .55rem; }
-  .family > i { font-size: 1.85rem; }
-  .family p { font-size: 1.08rem; }
 }
 @media (max-width: 360px) {
   .team-choice strong { font-size: 2.15rem; }
-  .family { grid-template-columns: 1fr; }
 }

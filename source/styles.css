@@ -281,26 +281,12 @@ section[id] { scroll-margin-top: 1.5rem; }
 .mantra { color: #795738; font: 500 1.3rem/1.5 "Nirmala UI", Mangal, sans-serif; }
 .blessing { margin-bottom: 2.4rem; }
 .grandparents { margin: .35rem auto 0; font-size: 1.35rem; text-wrap: balance; }
-.family-welcome { color: var(--rose); }
-.welcome .script-title { margin: .55rem 0 1.35rem; }
-.family {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: start;
-  gap: 1rem;
-  max-width: 42rem;
-  margin: 0 auto 1.65rem;
-}
-.family h3 { font-size: clamp(1.45rem, 3vw, 2.3rem); font-weight: 600; }
-.family p { margin-top: .35rem; }
-.family > i { font: 400 2.65rem/1 var(--script); color: var(--rose); }
-.invitation-line { max-width: 32rem; margin-inline: auto; font-size: 1.45rem; }
-.groom-letter { max-width: 34rem; margin: 2.8rem auto 0; }
+.invitation-letter { max-width: 34rem; margin: 2.8rem auto 0; }
 .letter-parents { font-size: clamp(1.3rem, 3vw, 1.65rem); font-weight: 600; text-wrap: balance; }
 .letter-request { max-width: 36ch; margin: .55rem auto 1.55rem; text-wrap: balance; }
 .letter-name { font: 600 clamp(1.7rem, 5vw, 3.1rem)/1.1 var(--body); letter-spacing: .045em; text-transform: uppercase; }
 .letter-with { margin: .55rem 0 .65rem; color: var(--rose); font: 400 2rem/1.1 var(--script); }
-.letter-daughter { margin-top: .65rem; text-wrap: balance; }
+.letter-family { margin-top: .65rem; text-wrap: balance; }
 
 /* Story and photos */
 .story, .closing {
@@ -357,23 +343,66 @@ section[id] { scroll-margin-top: 1.5rem; }
 }
 figcaption { padding: .62rem .35rem .28rem; font-size: .82rem; text-align: center; }
 .date-reveal {
-  padding: clamp(2rem, 5vw, 3.15rem) 0;
-  background: #eef0e7;
-  border-bottom: 1px solid #c4d1c4;
+  --scratch-ink: #493324;
+  --floral-edges: linear-gradient(#000, #000);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: clamp(3.3rem, 7vw, 5.7rem) 0 clamp(2rem, 5vw, 3.75rem);
+  color: var(--scratch-ink);
+  background: radial-gradient(ellipse at 50% 36%, #fffaf0 24%, #f8eddb 100%);
+  border-bottom: 1px solid #ddcbb0;
   text-align: center;
 }
-.date-reveal .eyebrow { color: var(--dark); }
+.date-reveal::before, .date-reveal::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  width: min(100%, 73rem);
+  height: clamp(10rem, 26vw, 16rem);
+  margin-inline: auto;
+  background: url("assets/images/bloom.webp") center top / 100% auto no-repeat;
+  mask-image: linear-gradient(#000 12%, #000b 48%, transparent 96%), var(--floral-edges);
+  mask-composite: intersect;
+  mix-blend-mode: multiply;
+  opacity: .28;
+  pointer-events: none;
+}
+.date-reveal::after {
+  inset: auto 0 0;
+  transform: rotate(180deg);
+  mask-image: linear-gradient(#000 12%, #000b 48%, transparent 96%),
+    linear-gradient(90deg, #000 8%, #0006 26%, #0006 74%, #000 92%), var(--floral-edges);
+  opacity: .66;
+}
+@media (min-width: 73rem) {
+  .date-reveal { --floral-edges: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+}
+.date-reveal-inner { width: min(100% - 2.4rem, 43rem); }
+.date-reveal h2 { font-size: clamp(2.85rem, 8vw, 4.9rem); line-height: 1.02; }
+.date-reveal h2 span { white-space: nowrap; }
+.date-ornament {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: min(50%, 12rem);
+  margin: clamp(1.35rem, 3.5vw, 2rem) auto clamp(1.8rem, 4.5vw, 2.8rem);
+  color: #a47d44;
+}
+.date-ornament::before, .date-ornament::after { content: ''; flex: 1; height: 1px; background: #bda174; }
+.date-ornament span { width: .55rem; height: .55rem; background: currentColor; transform: rotate(45deg); }
 .scratch-ticket {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  width: min(100%, 24rem);
-  aspect-ratio: 600 / 144;
-  margin: .8rem auto .3rem;
-  border: 1px solid #ac8a5d;
-  border-radius: .55rem;
-  background: linear-gradient(109deg, #baa175, #f1dfb5 48%, #c5aa77);
-  box-shadow: 0 .35rem 1rem #5b4d3220, inset 0 0 .8rem #70512a28;
+  width: min(100%, 25rem);
+  aspect-ratio: 600 / 136;
+  margin-inline: auto;
+  border: 1px solid #aa864e;
+  border-radius: .6rem;
+  background: linear-gradient(106deg, #ae8850, #dfc487 31%, #efdaa6 51%, #d9bb7a 69%, #ac854d);
+  box-shadow: 0 .65rem 1.6rem #62452225, inset 0 0 1.4rem #704f262e;
 }
 .scratch-date {
   position: absolute;
@@ -385,7 +414,7 @@ figcaption { padding: .62rem .35rem .28rem; font-size: .82rem; text-align: cente
 }
 .scratch-date:focus-visible { outline-offset: -5px; }
 .scratch-ticket:not(.has-foil, .is-revealed) .scratch-date { visibility: hidden; }
-.scratch-date time { color: #49331c; font-size: clamp(1.35rem, 5.5vw, 2rem); font-weight: 600; }
+.scratch-date time { font-size: clamp(1.38rem, 5.8vw, 2.05rem); font-weight: 600; }
 .scratch-foil {
   position: absolute;
   inset: 0;
@@ -419,12 +448,15 @@ figcaption { padding: .62rem .35rem .28rem; font-size: .82rem; text-align: cente
   }
 }
 @media (prefers-reduced-motion: reduce) { .scratch-flowers { display: none; } }
-.date-reveal .text-button { color: var(--dark); }
+.scratch-prompt { margin-top: clamp(1.15rem, 3.8vw, 1.75rem); }
+.scratch-prompt .eyebrow { color: #715635; }
+.scratch-caption { font: 400 clamp(2.6rem, 7.5vw, 3.65rem)/1.05 var(--script); margin-top: .15rem; }
+.date-reveal .text-button { color: #715635; }
 .countdown {
   display: flex;
   justify-content: center;
   gap: clamp(.65rem, 4.5vw, 2.35rem);
-  margin-top: .8rem;
+  margin-top: clamp(1.2rem, 4vw, 1.8rem);
 }
 .countdown div { min-width: 4ch; font-size: clamp(1.65rem, 5vw, 2.65rem); font-variant-numeric: tabular-nums; }
 .countdown small { display: block; font-size: .72rem; text-transform: uppercase; }

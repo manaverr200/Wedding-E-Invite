@@ -72,47 +72,45 @@
         </div>
         <p class="invocation mantra" lang="sa" data-for-side="groom" hidden>{{wording.mantra}}</p>
         <div class="blessing">
-          <p class="eyebrow">{{wording.blessing}}</p>
+          <p class="eyebrow" data-for-side="bride" hidden>{{wording.brideBlessing}}</p>
           <p class="grandparents" data-for-side="bride" hidden>{{brideGrandparents}}</p>
+          <p class="eyebrow" data-for-side="groom" hidden>{{wording.blessing}}</p>
           <p class="grandparents" data-for-side="groom" hidden>{{groomGrandparents}}</p>
         </div>
-        <div data-for-side="bride" hidden>
-          <p class="eyebrow family-welcome">{{bride.welcome}}</p>
-          <h2 class="script-title" id="welcome-title" tabindex="-1">{{bride.firstName}} <i>&amp;</i> {{groom.firstName}}</h2>
-          <div class="family">
-            <div>
-              <h3>{{bride.firstName}} {{bride.surname}}</h3>
-              <p><em>Daughter of</em><br>{{bride.parents}}</p>
-            </div>
-            <i aria-hidden="true">&amp;</i>
-            <div>
-              <h3>{{groom.firstName}} {{groom.surname}}</h3>
-              <p><em>Son of</em><br>{{groom.parents}}</p>
-            </div>
-          </div>
-          <p class="invitation-line">{{wording.invitation}} {{bride.firstName}} and {{groom.firstName}}.</p>
+        <div class="invitation-letter" data-for-side="bride" hidden>
+          <p class="letter-parents">{{bride.invitationParents}}</p>
+          <p class="letter-request">Request the pleasure of your gracious presence at the wedding ceremony of their beloved Daughter</p>
+          <h2 class="letter-name" id="welcome-title" tabindex="-1">{{bride.firstName}} {{bride.surname}}</h2>
+          <p class="letter-with">with</p>
+          <p class="letter-name">{{groom.firstName}} {{groom.surname}}</p>
+          <p class="letter-family">son of<br>{{groom.invitationParents}}</p>
         </div>
-        <div class="groom-letter" data-for-side="groom" hidden>
+        <div class="invitation-letter" data-for-side="groom" hidden>
           <p class="letter-parents">{{groom.formalParents}}</p>
           <p class="letter-request">Request the pleasure of your gracious presence at the wedding ceremony of their beloved son</p>
           <h2 class="letter-name" id="groom-welcome-title" tabindex="-1">{{groom.firstName}} {{groom.surname}}</h2>
           <p class="letter-with">with</p>
           <p class="letter-name">{{bride.firstName}} {{bride.surname}}</p>
-          <p class="letter-daughter">Daughter of {{bride.formalParents}}</p>
+          <p class="letter-family">Daughter of {{bride.formalParents}}</p>
         </div>
       </div>
     </section>
 
     <section class="date-reveal" aria-labelledby="date-reveal-title">
-      <div class="section-inner">
-        <h2 class="eyebrow" id="date-reveal-title">Save the date</h2>
+      <div class="section-inner date-reveal-inner">
+        <h2 class="script-title" id="date-reveal-title"><span>Some dates are</span> <span>meant to be</span><br>discovered…</h2>
+        <div class="date-ornament" aria-hidden="true"><span></span></div>
         <div class="scratch-ticket" id="scratch-ticket">
           <div class="scratch-date" id="scratch-date" aria-hidden="true" tabindex="-1">
             <time id="wedding-date" datetime="{{timestamp}}">{{date}}</time>
           </div>
-          <canvas class="scratch-foil" width="600" height="144" aria-hidden="true" hidden></canvas>
+          <canvas class="scratch-foil" width="600" height="136" aria-hidden="true" hidden></canvas>
         </div>
-        <button class="text-button" id="reveal-date" type="button" aria-controls="scratch-date countdown">Reveal date</button>
+        <div class="scratch-prompt" id="scratch-prompt">
+          <p class="eyebrow">To reveal our</p>
+          <p class="scratch-caption">Wedding Date</p>
+          <button class="text-button" id="reveal-date" type="button" aria-controls="scratch-date countdown">Reveal date</button>
+        </div>
         <div id="countdown" class="countdown" role="timer" aria-label="Time until the wedding" hidden></div>
       </div>
     </section>

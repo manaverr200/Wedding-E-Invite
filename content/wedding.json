@@ -2,9 +2,8 @@
   "bride": {
     "firstName": "Dhriti",
     "surname": "Malhotra",
-    "parents": "Suraj & Babita Malhotra",
     "formalParents": "Mrs. Babita Malhotra and Mr. Suraj Malhotra",
-    "welcome": "Welcome from Malhotra Family",
+    "invitationParents": "Mrs. Babita and Mr. Suraj Malhotra",
     "grandparents": ["Late Smt. Varsha Rani"],
     "contacts": [
       { "name": "Suraj Malhotra", "phone": "+919582565632" },
@@ -16,9 +15,9 @@
   "groom": {
     "firstName": "Gaurav",
     "surname": "Pruthi",
-    "parents": "Rakesh & Bhawna Pruthi",
     "formalParents": "Mrs. Bhawna Pruthi and Mr. Rakesh Pruthi",
-    "grandparents": ["Late Smt. Prem Lata", "Shri Om Prakash Pruthi"],
+    "invitationParents": "Mrs. Bhawna and Mr. Rakesh Pruthi",
+    "grandparents": ["Late Smt. Prem Lata", "Late Shri Om Prakash Pruthi"],
     "contacts": [
       { "name": "Rakesh Pruthi", "phone": "+919818263943" },
       { "name": "Anoop Pruthi", "phone": "+919899158224" },
@@ -88,8 +87,8 @@
   },
   "wording": {
     "coverVerse": "What took root in our school days has grown into a lifetime of love.",
-    "invitation": "Join us as we celebrate the wedding of",
     "blessing": "With the Divine blessings of our beloved elders",
+    "brideBlessing": "With the Divine blessings of our beloved grandmother",
     "grace": "With the Master’s Grace",
     "mantra": "ॐ श्री गणेशाय नमः",
     "headline": "How It All Began",
