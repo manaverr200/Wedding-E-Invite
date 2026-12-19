@@ -284,7 +284,11 @@ section[id] { scroll-margin-top: 1.5rem; }
 .invitation-letter { max-width: 34rem; margin: 2.8rem auto 0; }
 .letter-parents { font-size: clamp(1.3rem, 3vw, 1.65rem); font-weight: 600; text-wrap: balance; }
 .letter-request { max-width: 36ch; margin: .55rem auto 1.55rem; text-wrap: balance; }
-.letter-name { font: 600 clamp(1.7rem, 5vw, 3.1rem)/1.1 var(--body); letter-spacing: .045em; text-transform: uppercase; }
+.letter-name {
+  color: var(--dark);
+  font: 400 clamp(2.45rem, calc(1.55rem + 4.5vw), 4.75rem)/1.12 var(--script);
+  text-wrap: balance;
+}
 .letter-with { margin: .55rem 0 .65rem; color: var(--rose); font: 400 2rem/1.1 var(--script); }
 .letter-family { margin-top: .65rem; text-wrap: balance; }
 
