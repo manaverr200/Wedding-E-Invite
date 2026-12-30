@@ -147,7 +147,6 @@ const fragments = {
   weddingCard: eventCard({
     title: 'Wedding Ceremony',
     when: weekday + ', ' + date + ' · ' + time + ' IST',
-    venue: ceremony.lawn,
     address: [ceremony.venue, ceremony.landmark + ', ' + ceremony.area, ceremony.city + ' ' + ceremony.postalCode].join('\n'),
     maps
   }),
